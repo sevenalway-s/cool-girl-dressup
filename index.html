@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>潮酷少女换装 - 终极版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f17, #1a1a2e, #16213e);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .title {
+            font-size: 34px;
+            margin: 10px 0 25px;
+            background: linear-gradient(90deg, #ff0080, #40c9ff, #d53a9d);
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .preview {
+            width: 340px;
+            height: 580px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.15);
+            box-shadow: 0 0 35px rgba(64,201,255,0.15);
+        }
+
+        .layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center bottom;
+            transition: all 0.3s ease;
+        }
+
+        .body {
+            background-image: url('https://cdn-icons-png.flaticon.com/512/4471/4471698.png');
+        }
+
+        .panel {
+            flex: 1;
+            min-width: 340px;
+            max-width: 500px;
+            background: rgba(0,0,0,0.35);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #40c9ff;
+        }
+
+        .category {
+            margin-bottom: 22px;
+        }
+
+        .cat-title {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #40c9ff;
+            font-weight: 600;
+        }
+
+        .items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 9px 14px;
+            background: #252941;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            transition: 0.25s;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #ff0080;
+            transform: scale(1.06);
+            box-shadow: 0 0 10px rgba(255,0,128,0.3);
+        }
+
+        .action-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-big {
+            flex: 1;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .reset {
+            background: linear-gradient(90deg, #ff3366, #ff0080);
+            color: white;
+        }
+
+        .random {
+            background: linear-gradient(90deg, #40c9ff, #6a11cb);
+            color: white;
+        }
+
+        .save {
+            background: linear-gradient(90deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .btn-big:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+
+        .score {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 16px;
+            color: #ccc;
+        }
+
+        .bg-list {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .bg-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="title">潮酷少女换装 ✦ 终极版</div>
+
+<div class="container">
+    <div class="preview">
+        <div class="layer body" id="body"></div>
+        <div class="layer hair" id="hair"></div>
+        <div class="layer clothes" id="clothes"></div>
+        <div class="layer acc" id="acc"></div>
+        <div class="layer makeup" id="makeup"></div>
+    </div>
+
+    <div class="panel">
+        <div class="category">
+            <div class="cat-title">发型</div>
+            <div class="items">
+                <button class="btn" onclick="setHair(1)">短发</button>
+                <button class="btn" onclick="setHair(2)">长发</button>
+                <button class="btn" onclick="setHair(3)">染烫</button>
+                <button class="btn" onclick="setHair(4)">高马尾</button>
+                <button class="btn" onclick="setHair(0)">清空</button>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="cat-title">上衣</div>
+            <div class="items">
+                <button class="btn" onclick="setCloth(1)">街头</button>
+                <button class="btn" onclick="setCloth(2)">辣妹</button>
+                <button class="btn" onclick="setCloth(3)">机能</button>
+                <button class="btn" onclick="setCloth(4)">夹克</button>
+                <button class="btn" onclick="setCloth(0)">清空</button>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="cat-title">配饰</div>
+            <div class="items">
+                <button class="btn" onclick="setAcc(1)">墨镜</button>
+                <button class="btn" onclick="setAcc(2)">项链</button>
+                <button class="btn" onclick="setAcc(3)">耳机</button>
+                <button class="btn" onclick="setAcc(4)">帽子</button>
+                <button class="btn" onclick="setAcc(0)">清空</button>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="cat-title">妆容</div>
+            <div class="items">
+                <button class="btn" onclick="setMakeup(1)">甜酷</button>
+                <button class="btn" onclick="setMakeup(2)">冷艳</button>
+                <button class="btn" onclick="setMakeup(0)">清空</button>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="cat-title">背景</div>
+            <div class="bg-list">
+                <div class="bg-btn" style="background:#1a1a2e" onclick="setBg(0)"></div>
+                <div class="bg-btn" style="background:#2c2c54" onclick="setBg(1)"></div>
+                <div class="bg-btn" style="background:#4a194a" onclick="setBg(2)"></div>
+            </div>
+        </div>
+
+        <div class="action-row">
+            <button class="btn-big reset" onclick="resetAll()">全部重置</button>
+            <button class="btn-big random" onclick="randomAll()">随机搭配</button>
+            <button class="btn-big save" onclick="saveLook()">保存造型</button>
+        </div>
+
+        <div class="score" id="score">时尚值：0</div>
+    </div>
+</div>
+
+<script>
+const hair = [
+    '',
+    'https://cdn-icons-png.flaticon.com/512/4535/4535703.png',
+    'https://cdn-icons-png.flaticon.com/512/4535/4535693.png',
+    'https://cdn-icons-png.flaticon.com/512/4471/4471705.png',
+    'https://cdn-icons-png.flaticon.com/512/4471/4471690.png'
+];
+
+const clothes = [
+    '',
+    'https://cdn-icons-png.flaticon.com/512/4471/4471710.png',
+    'https://cdn-icons-png.flaticon.com/512/4471/4471717.png',
+    'https://cdn-icons-png.flaticon.com/512/4471/4471723.png',
+    'https://cdn-icons-png.flaticon.com/512/4471/4471726.png'
+];
+
+const acc = [
+    '',
+    'https://cdn-icons-png.flaticon.com/512/4471/4471730.png',
+    'https://cdn-icons-png.flaticon.com/512/4471/4471736.png',
+    'https://cdn-icons-png.flaticon.com/512/4471/4471742.png',
+    'https://cdn-icons-png.flaticon.com/512/4471/4471745.png'
+];
+
+const makeup = ['',
+    'https://cdn-icons-png.flaticon.com/512/4471/4471760.png',
+    'https://cdn-icons-png.flaticon.com/512/4471/4471763.png'
+];
+
+const bgs = ['linear-gradient(135deg, #0f0f17, #1a1a2e, #16213e)',
+             'linear-gradient(135deg, #1d1d2c, #2c2c54, #3f3f74)',
+             'linear-gradient(135deg, #291829, #4a194a, #6b2a6b)'];
+
+let score = 0;
+
+function setHair(i) {
+    document.getElementById('hair').style.backgroundImage = hair[i] ? `url(${hair[i]})` : '';
+    calcScore();
+}
+function setCloth(i) {
+    document.getElementById('clothes').style.backgroundImage = clothes[i] ? `url(${clothes[i]})` : '';
+    calcScore();
+}
+function setAcc(i) {
+    document.getElementById('acc').style.backgroundImage = acc[i] ? `url(${acc[i]})` : '';
+    calcScore();
+}
+function setMakeup(i) {
+    document.getElementById('makeup').style.backgroundImage = makeup[i] ? `url(${makeup[i]})` : '';
+    calcScore();
+}
+
+function setBg(i) {
+    document.body.style.background = bgs[i];
+}
+
+function calcScore() {
+    let h = document.getElementById('hair').style.backgroundImage ? 10 : 0;
+    let c = document.getElementById('clothes').style.backgroundImage ? 15 : 0;
+    let a = document.getElementById('acc').style.backgroundImage ? 8 : 0;
+    let m = document.getElementById('makeup').style.backgroundImage ? 7 : 0;
+    score =40 - (h+c+a+m);
+    document.getElementById('score').innerText = `时尚值：${40 - score}`;
+}
+
+function resetAll() {
+    setHair(0); setCloth(0); setAcc(0); setMakeup(0);
+}
+
+function randomAll() {
+    setHair(Math.floor(Math.random() * hair.length));
+    setCloth(Math.floor(Math.random() * clothes.length));
+    setAcc(Math.floor(Math.random() * acc.length));
+    setMakeup(Math.floor(Math.random() * makeup.length));
+}
+
+function saveLook() {
+    alert("造型保存成功！快去分享给朋友吧～");
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>潮酷少女换装 - 终极版</title>
+    <title>潮酷少女换装 - 全身像版</title>
     <style>
         * {
             margin: 0;
@@ -63,7 +63,7 @@
         }
 
         .body {
-            background-image: url('https://cdn-icons-png.flaticon.com/512/4471/4471698.png');
+            background-image: url('https://i.imgur.com/8ZkFZ8Y.png');
         }
 
         .panel {
@@ -171,7 +171,7 @@
 </head>
 <body>
 
-<div class="title">潮酷少女换装 ✦ 终极版</div>
+<div class="title">潮酷少女换装 ✦ 全身像版</div>
 
 <div class="container">
     <div class="preview">
@@ -247,31 +247,31 @@
 <script>
 const hair = [
     '',
-    'https://cdn-icons-png.flaticon.com/512/4535/4535703.png',
-    'https://cdn-icons-png.flaticon.com/512/4535/4535693.png',
-    'https://cdn-icons-png.flaticon.com/512/4471/4471705.png',
-    'https://cdn-icons-png.flaticon.com/512/4471/4471690.png'
+    'https://i.imgur.com/3kFZ8Y.png',
+    'https://i.imgur.com/4kFZ8Y.png',
+    'https://i.imgur.com/5kFZ8Y.png',
+    'https://i.imgur.com/6kFZ8Y.png'
 ];
 
 const clothes = [
     '',
-    'https://cdn-icons-png.flaticon.com/512/4471/4471710.png',
-    'https://cdn-icons-png.flaticon.com/512/4471/4471717.png',
-    'https://cdn-icons-png.flaticon.com/512/4471/4471723.png',
-    'https://cdn-icons-png.flaticon.com/512/4471/4471726.png'
+    'https://i.imgur.com/7kFZ8Y.png',
+    'https://i.imgur.com/8kFZ8Y.png',
+    'https://i.imgur.com/9kFZ8Y.png',
+    'https://i.imgur.com/AkFZ8Y.png'
 ];
 
 const acc = [
     '',
-    'https://cdn-icons-png.flaticon.com/512/4471/4471730.png',
-    'https://cdn-icons-png.flaticon.com/512/4471/4471736.png',
-    'https://cdn-icons-png.flaticon.com/512/4471/4471742.png',
-    'https://cdn-icons-png.flaticon.com/512/4471/4471745.png'
+    'https://i.imgur.com/BkFZ8Y.png',
+    'https://i.imgur.com/CkFZ8Y.png',
+    'https://i.imgur.com/DkFZ8Y.png',
+    'https://i.imgur.com/EkFZ8Y.png'
 ];
 
 const makeup = ['',
-    'https://cdn-icons-png.flaticon.com/512/4471/4471760.png',
-    'https://cdn-icons-png.flaticon.com/512/4471/4471763.png'
+    'https://i.imgur.com/FkFZ8Y.png',
+    'https://i.imgur.com/GkFZ8Y.png'
 ];
 
 const bgs = ['linear-gradient(135deg, #0f0f17, #1a1a2e, #16213e)',
@@ -306,8 +306,8 @@ function calcScore() {
     let c = document.getElementById('clothes').style.backgroundImage ? 15 : 0;
     let a = document.getElementById('acc').style.backgroundImage ? 8 : 0;
     let m = document.getElementById('makeup').style.backgroundImage ? 7 : 0;
-    score =40 - (h+c+a+m);
-    document.getElementById('score').innerText = `时尚值：${40 - score}`;
+    score = h + c + a + m;
+    document.getElementById('score').innerText = `时尚值：${score}`;
 }
 
 function resetAll() {
